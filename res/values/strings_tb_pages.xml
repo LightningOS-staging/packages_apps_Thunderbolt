@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 LightningOS
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="tb_kicker_home" translatable="false">LightningOS</string>
+    <string name="tb_kicker">Thunderbolt</string>
+    <string name="tb_home_title" translatable="false">Thunderbolt</string>
+    <string name="tb_home_sub">Customise how LightningOS looks and feels</string>
+    <string name="tb_colours_title">Colours</string>
+    <string name="tb_colours_sub">Monet seed, style and tone</string>
+    <string name="tb_themes_title">Themes &amp; icons</string>
+    <string name="tb_themes_sub">Shapes, fonts and effects</string>
+    <string name="tb_lock_title">Lock screen</string>
+    <string name="tb_lock_sub">Clock, media and fingerprint</string>
+    <string name="tb_statusbar_title">Status bar</string>
+    <string name="tb_statusbar_sub">Clock, battery and traffic</string>
+    <string name="tb_notifications_title">Notifications</string>
+    <string name="tb_notifications_sub">Heads up, translucency and history</string>
+    <string name="tb_qs_title">Quick settings</string>
+    <string name="tb_qs_sub">Panel, header clock and media</string>
+    <string name="tb_power_title">Power menu</string>
+    <string name="tb_power_sub">Advanced reboot and actions</string>
+    <string name="tb_misc_title">Miscellaneous</string>
+    <string name="tb_misc_sub">Gestures, screen record and apps</string>
+    <string name="tb_spoofing_title">Spoofing</string>
+    <string name="tb_spoofing_sub">Play Integrity and device identity</string>
+
+    <string name="tb_look_label">Active look</string>
+    <string name="tb_look_wallpaper">From your wallpaper</string>
+    <string name="tb_look_custom">Custom seed #<xliff:g id="hex">%1$s</xliff:g></string>
+    <string name="tb_look_edit">Edit</string>
+    <string name="tb_look_shuffle">Shuffle colours</string>
+    <string name="tb_look_date_pattern" translatable="false">EEE, d MMM</string>
+
+    <string name="tb_label_quick">Quick tweaks</string>
+    <string name="tb_label_style">Style</string>
+    <string name="tb_label_interface">Interface</string>
+    <string name="tb_label_seed">Or pick a seed</string>
+    <string name="tb_label_theme_style">Theme style</string>
+    <string name="tb_label_icon_shape">Icon shape</string>
+    <string name="tb_label_clock_style">Clock style</string>
+    <string name="tb_label_features">Features</string>
+    <string name="tb_label_clock_position">Clock position</string>
+    <string name="tb_label_battery_style">Battery style</string>
+    <string name="tb_label_header_clock">Header clock</string>
+
+    <string name="tb_on">On</string>
+    <string name="tb_off">Off</string>
+    <string name="tb_open">Open</string>
+
+    <string name="tb_card_wallpaper_colours">Wallpaper colours</string>
+    <string name="tb_card_dynamic_bar">Dynamic bar</string>
+    <string name="tb_card_now_playing">Now Playing</string>
+    <string name="tb_card_network_traffic">Network traffic</string>
+    <string name="tb_card_depth_wallpaper">Depth wallpaper</string>
+    <string name="tb_card_ambient_wallpaper">Ambient wallpaper</string>
+    <string name="tb_card_charging_time">Charging time</string>
+    <string name="tb_card_dynamic_island">Dynamic island</string>
+    <string name="tb_card_cutout_ring">Cutout ring</string>
+
+    <string name="tb_tile_colours_sub">Monet · <xliff:g id="style">%1$s</xliff:g></string>
+    <string name="tb_tile_themes_sub">Shapes, fonts, effects</string>
+    <string name="tb_tile_lock_sub">Clock, Now Playing</string>
+    <string name="tb_tile_statusbar_sub">Clock, battery, traffic</string>
+    <string name="tb_tile_notifications_sub">Heads up, translucency</string>
+    <string name="tb_tile_qs_sub">Header clock, media</string>
+
+    <string name="tb_palette_label">Seed colour</string>
+    <string name="tb_palette_primary">Primary</string>
+    <string name="tb_palette_secondary">Secondary</string>
+    <string name="tb_palette_tertiary">Tertiary</string>
+    <string name="tb_palette_neutral">Neutral</string>
+    <string name="tb_palette_variant">Variant</string>
+    <string name="tb_seed_custom">Custom seed</string>
+    <string name="tb_use_wallpaper_colours">Use wallpaper colours</string>
+    <string name="tb_seed_violet">Violet</string>
+    <string name="tb_seed_ocean">Ocean</string>
+    <string name="tb_seed_coral">Coral</string>
+    <string name="tb_seed_teal">Teal</string>
+    <string name="tb_seed_olive">Olive</string>
+
+    <string name="tb_preview_weather">28° Sunny</string>
+    <string name="tb_preview_now_playing">Now Playing</string>
+    <string name="tb_bar_hint">Live preview · changes apply to the status bar right away</string>
+    <string name="tb_bar_traffic" translatable="false">1.2\nMB/s</string>
+
+    <string name="tb_qs_wifi">Wi‑Fi</string>
+    <string name="tb_qs_bluetooth">Bluetooth</string>
+    <string name="tb_qs_torch">Torch</string>
+    <string name="tb_qs_dark">Dark theme</string>
+    <string name="tb_qs_dnd">Do Not Disturb</string>
+    <string name="tb_qs_rotate">Auto-rotate</string>
+    <string name="tb_qs_media_title">Media player</string>
+    <string name="tb_qs_media_sub">Playing on this phone</string>
+
+    <string name="tb_spoof_label">Spoofing</string>
+    <string name="tb_spoof_active"><xliff:g id="count">%1$d</xliff:g> of 3 active</string>
+    <string name="tb_spoof_trickystore">TrickyStore</string>
+    <string name="tb_spoof_pif">PIF</string>
+    <string name="tb_spoof_photos">Photos</string>
+    <string name="tb_spoof_hint">Turn these on below to pass Play Integrity checks</string>
+</resources>
