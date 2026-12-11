@@ -10,14 +10,18 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.UserHandle
 import android.provider.Settings
 import android.util.Base64
 import android.util.Xml
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
+import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
@@ -38,6 +42,8 @@ import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.xmlpull.v1.XmlPullParser
@@ -58,6 +64,10 @@ class TrickyStore : SettingsPreferenceFragment() {
     private var currentRevocationReason: String = ""   // e.g. "KEY_COMPROMISE"
     private var isCheckInProgress = false
     private var isKeyboxPickerOpen = false
+
+    private var lastDuckRkpRevision = -1L
+    private var rkpEnabled = false
+    private var rkpChanging = false
 
     // ---- Trust anchors (SHA-256 of DER-encoded cert) ------------------------
 
@@ -102,6 +112,7 @@ class TrickyStore : SettingsPreferenceFragment() {
         private val CACHE_TRUST_WINDOW_MS = TimeUnit.DAYS.toMillis(7)
 
         private const val TRICKYSTORE_ENABLED_KEY    = "spoof_trickystore_enabled"
+        private const val DUCK_RKP_ENABLED_KEY       = "spoof_duck_rkp_enabled"
 
         private const val VENDING_PACKAGE            = "com.android.vending"
         private const val DROIDGUARD_PACKAGE         = "com.google.android.gms.unstable"
@@ -254,6 +265,17 @@ class TrickyStore : SettingsPreferenceFragment() {
             true
         }
 
+        findPreference<SwitchPreferenceCompat>("ts_rkp_enabled")?.setOnPreferenceChangeListener { _, newValue ->
+            val enabled = newValue as Boolean
+            changeDuckRkp { ActivityManager.getService().setDuckRkpEnabled(enabled) }
+            false
+        }
+
+        findPreference<Preference>("ts_rkp_provision")?.setOnPreferenceClickListener {
+            changeDuckRkp { ActivityManager.getService().provisionDuckRkp() }
+            true
+        }
+
         // Restore persisted status
         currentRevocationStatus = when (
             Settings.Secure.getString(
@@ -271,6 +293,7 @@ class TrickyStore : SettingsPreferenceFragment() {
             requireContext().contentResolver, LAST_REVOCATION_REASON_KEY) ?: ""
 
         refreshStatus()
+        startDuckRkpPolling()
     }
 
     override fun onResume() {
@@ -384,7 +407,10 @@ class TrickyStore : SettingsPreferenceFragment() {
 
         val isBlockingStatus = currentRevocationStatus == RevocationStatus.VALID
 
-        if (isBlockingStatus) {
+        if (isDuckRkpEnabled()) {
+            fetchPref.isEnabled = false
+            fetchPref.summary = str(R.string.ts_rkp_fetch_disabled)
+        } else if (isBlockingStatus) {
             fetchPref.isEnabled = false
             fetchPref.summary = str(R.string.ts_fetch_keybox_blocked)
         } else {
@@ -830,6 +856,7 @@ class TrickyStore : SettingsPreferenceFragment() {
 
     private fun autoFetchIfNoKeybox() {
         if (!isTrickyStoreEnabled) return
+        if (isDuckRkpEnabled()) return
         if (isKeyboxPickerOpen) return
         if (isCheckInProgress) return
         if (isNoValidCooldownActive()) return
@@ -849,6 +876,10 @@ class TrickyStore : SettingsPreferenceFragment() {
     // ---- Official keybox fetch ----------------------------------------------
 
     private fun fetchOfficialKeybox(silent: Boolean = false) {
+        if (isDuckRkpEnabled()) {
+            if (!silent) toast(str(R.string.ts_rkp_fetch_disabled))
+            return
+        }
         val pref = findPreference<Preference>("ts_fetch_keybox")
         if (!silent) {
             pref?.isEnabled = false
@@ -1349,6 +1380,115 @@ class TrickyStore : SettingsPreferenceFragment() {
             false
         }
     }
+
+    // ---- Device RKP (Duck V1) -----------------------------------------------
+
+    private fun isDuckRkpEnabled(): Boolean =
+        Settings.Secure.getInt(requireContext().contentResolver, DUCK_RKP_ENABLED_KEY, 0) != 0
+
+    private fun startDuckRkpPolling() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (isActive) {
+                    refreshDuckRkp()
+                    delay(1500)
+                }
+            }
+        }
+    }
+
+    private suspend fun refreshDuckRkp() {
+        val next = withContext(Dispatchers.IO) {
+            runCatching { ActivityManager.getService().duckRkpState }.getOrNull()
+        }
+        if (!isAdded) return
+        val revision = next?.getLong("revision", 0L) ?: -1L
+        applyDuckRkpState(next)
+        if (next != null && lastDuckRkpRevision != -1L && revision != lastDuckRkpRevision &&
+            next.getBoolean("active") && !next.getBoolean("imported")) {
+            withContext(Dispatchers.IO) { stopPlayPackages() }
+        }
+        lastDuckRkpRevision = revision
+    }
+
+    private fun applyDuckRkpState(state: Bundle?) {
+        val owner = UserHandle.myUserId() == UserHandle.USER_SYSTEM
+        val available = owner && state?.getBoolean("available") == true
+        val imported = state?.getBoolean("imported") == true
+        val busy = state?.getBoolean("busy") == true
+        val wasEnabled = rkpEnabled
+        rkpEnabled = state?.getBoolean("enabled") == true
+        val canProvision = available && rkpEnabled && !imported && !busy &&
+            (state?.getLong("retry_after_ms") ?: 0L) == 0L
+
+        findPreference<SwitchPreferenceCompat>("ts_rkp_enabled")?.apply {
+            isChecked = rkpEnabled
+            isEnabled = available && !imported && !busy && !rkpChanging
+        }
+        findPreference<Preference>("ts_rkp_provision")?.isEnabled = canProvision && !rkpChanging
+        findPreference<Preference>("ts_rkp_status")?.summary = duckRkpStatus(state, owner)
+        if (wasEnabled != rkpEnabled) refreshStatus()
+    }
+
+    private fun duckRkpStatus(state: Bundle?, owner: Boolean): String {
+        if (!owner) return str(R.string.ts_rkp_owner_only)
+        if (state == null || !state.getBoolean("available")) {
+            return str(R.string.ts_rkp_unavailable)
+        }
+        if (state.getBoolean("imported")) return str(R.string.ts_rkp_imported)
+        if (!state.getBoolean("enabled")) return str(R.string.ts_rkp_disabled)
+        if (!state.getString("error").isNullOrEmpty()) return duckRkpError(state)
+        if (state.getBoolean("busy")) {
+            return str(when (state.getString("stage")) {
+                "fetching" -> R.string.ts_rkp_fetching
+                "signing" -> R.string.ts_rkp_signing
+                "validating", "saving" -> R.string.ts_rkp_validating
+                else -> R.string.ts_rkp_hardware
+            })
+        }
+        if (state.getBoolean("active")) {
+            return str(R.string.ts_rkp_ready, formatTime(state.getLong("expires_at")))
+        }
+        val expiresAt = state.getLong("expires_at")
+        if (expiresAt in 1..System.currentTimeMillis()) return str(R.string.ts_rkp_expired)
+        return str(R.string.ts_rkp_idle)
+    }
+
+    private fun duckRkpError(state: Bundle): String = when (state.getString("error")) {
+        "hal_rejected" -> str(R.string.ts_rkp_hal_rejected, state.getInt("detail"))
+        "http_error" -> str(R.string.ts_rkp_http_error, state.getInt("detail"))
+        "hal_unsupported", "hal_unavailable", "missing_eek" ->
+            str(R.string.ts_rkp_unsupported)
+        "network_error" -> str(R.string.ts_rkp_network_error)
+        "submission_unknown" -> str(R.string.ts_rkp_submission_unknown)
+        "certificate_invalid", "stored_key_invalid" -> str(R.string.ts_rkp_invalid_chain)
+        "timeout" -> str(R.string.ts_rkp_timeout)
+        "canceled" -> str(R.string.ts_rkp_canceled)
+        "save_failed" -> str(R.string.ts_rkp_save_failed)
+        else -> str(R.string.ts_rkp_action_failed)
+    }
+
+    private fun stopPlayPackages() {
+        val am = ActivityManager.getService()
+        for (pkg in listOf(VENDING_PACKAGE, GMS_PACKAGE)) {
+            runCatching { am.forceStopPackage(pkg, UserHandle.USER_SYSTEM) }
+        }
+    }
+
+    private fun changeDuckRkp(action: () -> Unit) {
+        if (rkpChanging) return
+        rkpChanging = true
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching(action) }
+            rkpChanging = false
+            if (!isAdded) return@launch
+            if (result.isFailure) toast(str(R.string.ts_rkp_action_failed))
+            refreshDuckRkp()
+        }
+    }
+
+    private fun formatTime(millis: Long): String =
+        SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(millis))
 
     // ---- Misc ---------------------------------------------------------------
 
