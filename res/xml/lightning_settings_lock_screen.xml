@@ -56,6 +56,13 @@
             android:icon="@drawable/ic_tv_sub_qs_media" />
 
         <!-- Pulse music visualizer -->
+        <com.lightning.thunderbolt.preferences.SecureSettingPrimarySwitchPreference
+            android:key="lockscreen_pulse_enabled"
+            android:title="@string/pulse_settings_title"
+            android:summary="@string/pulse_settings_summary"
+            android:fragment="com.lightning.thunderbolt.fragments.lockscreen.PulseSettings"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_qs_waveform" />
 
     </PreferenceCategory>
 
