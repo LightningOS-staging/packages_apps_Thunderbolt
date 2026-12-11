@@ -1814,4 +1814,7 @@
     <string name="depth_wallpaper_offset_y_title">Tiefenhintergrund vertikaler Versatz</string>
     <string name="depthwall_footer_text">        Die Tiefenhintergrund-Funktion, inspiriert von der iOS-Hintergrund-Themen-Segmentierung, ermöglicht die Überlagerung eines Themes über der Sperrbildschirm-Uhr, um einen Effekt der Hintergrundbildtiefe anzuzeigen.\n\nZum Einrichten der Hintergrundbeleuchtung\n1. Legen Sie ein Hintergrundbild mit dem Betreff oder Hintergrund fest, über dem das Betreff liegen soll.\n2. Wählen Sie ein Titelbild, dieses Bild wird über der Sperrbildschirm-Uhr überlagert.\n3. Ändern Sie die Offsets und Deckkraft nach Ihren Bedürfnissen.
     </string>
+
+    <string name="status_bar_data_disabled_icon_title">Daten-deaktivierter Indikator</string>
+    <string name="status_bar_data_disabled_icon_summary">Zeigt einen Indikator neben dem Signalsymbol an, wenn Daten deaktiviert sind</string>
 </resources>

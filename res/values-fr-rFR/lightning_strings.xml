@@ -1822,4 +1822,7 @@ L\'appareil peut se connecter à ce point d\'accès.</item>
     <string name="depth_wallpaper_offset_x_title">Décalage horizontal du fond d\'écran de profondeur</string>
     <string name="depth_wallpaper_offset_y_title">Décalage vertical du fond d\'écran</string>
     <string name="depthwall_footer_text">La fonctionnalité de fond d\'écran avec effet de profondeur, inspirée de la segmentation du sujet d\'iOS, permet de superposer un sujet à l\'horloge de l\'écran de verrouillage pour créer un effet de profondeur.\n\nConfiguration du fond d\'écran avec effet de profondeur :\n1. Définissez un fond d\'écran avec le sujet ou un arrière-plan sur lequel vous souhaitez superposer le sujet.\n2. Sélectionnez une image à suivre ; cette image sera superposée à l\'horloge de l\'écran de verrouillage.\n3. Ajustez le décalage et l\'opacité selon vos besoins.</string>
+
+    <string name="status_bar_data_disabled_icon_title">Indicateur de données désactivé</string>
+    <string name="status_bar_data_disabled_icon_summary">Afficher un indicateur à côté de l\'icône du signal lorsque les données sont désactivées</string>
 </resources>

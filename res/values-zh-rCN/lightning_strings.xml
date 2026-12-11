@@ -1809,4 +1809,7 @@
     <string name="depth_wallpaper_offset_x_title">深度壁纸水平偏移</string>
     <string name="depth_wallpaper_offset_y_title">深度壁纸垂直偏移</string>
     <string name="depthwall_footer_text">深度壁纸功能灵感源自 iOS 的壁纸主体分割功能，可将主体叠加在锁屏时钟上方，从而呈现壁纸的深度效果。\n\n设置深度壁纸功能：\n1. 设置一张包含主体或背景图的壁纸，主体将叠加在其上方。\n2. 选择要追踪的主体图像，该图像将叠加在锁屏时钟上方。\n3. 根据需要调整偏移量和不透明度。</string>
+
+    <string name="status_bar_data_disabled_icon_title">数据禁用指示器</string>
+    <string name="status_bar_data_disabled_icon_summary">当数据禁用时在信号图标旁显示指示器</string>
 </resources>

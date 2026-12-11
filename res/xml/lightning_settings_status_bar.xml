@@ -163,6 +163,13 @@
             android:summary="@string/status_bar_bluetooth_battery_summary"
             android:defaultValue="true" />
 
+        <!-- Data disabled icon -->
+        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
+            android:key="data_disabled_icon"
+            android:title="@string/status_bar_data_disabled_icon_title"
+            android:summary="@string/status_bar_data_disabled_icon_summary"
+            android:defaultValue="true" />
+
         <!-- Colored icons -->
         <!--<com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
             android:key="statusbar_colored_icons"

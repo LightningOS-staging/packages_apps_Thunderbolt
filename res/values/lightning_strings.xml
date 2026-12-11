@@ -1946,4 +1946,7 @@
     <string name="tv_app_gamespace_summary">Game overlay, performance and per-game settings</string>
     <string name="tv_app_bthelper_title">Bluetooth device battery</string>
     <string name="tv_app_bthelper_summary">Show the battery level of connected Bluetooth devices</string>
+
+    <string name="status_bar_data_disabled_icon_title">Data disabled indicator</string>
+    <string name="status_bar_data_disabled_icon_summary">Display an indicator next to signal icon when data is disabled</string>
 </resources>
