@@ -86,8 +86,12 @@
             android:fragment="com.android.settings.connecteddevice.usb.UsbDefaultFragment"
             android:icon="@drawable/ic_tv_sub_mi_usb" />
 
-
-
+        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
+            android:key="screenshot_clipboard_only"
+            android:title="@string/screenshot_clipboard_only_title"
+            android:summary="@string/screenshot_clipboard_only_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_mi_screenshot" />
 
         <!--<com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
             android:key="block_wallpaper_dimming"
