@@ -85,6 +85,32 @@
             android:defaultValue="false"
             android:icon="@drawable/ic_tv_sub_ls_ambient" />
 
+        <!-- Stacked notifications -->
+        <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_stacked_notifications"
+            android:title="@string/lock_screen_stacked_notifications_title"
+            android:summary="@string/lock_screen_stacked_notifications_summary"
+            android:defaultValue="false" />
+
+        <!-- Bottom-aligned notifications -->
+        <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_notifications_bottom_anchored"
+            android:title="@string/lock_screen_notifications_bottom_anchored_title"
+            android:summary="@string/lock_screen_notifications_bottom_anchored_summary"
+            android:defaultValue="false" />
+
+        <!-- Notification anchor position -->
+        <com.lightning.thunderbolt.preferences.SystemSettingSeekBarPreference
+            android:key="lock_screen_notifications_anchor_position"
+            android:title="@string/lock_screen_notifications_anchor_position_title"
+            android:summary="@string/lock_screen_notifications_anchor_position_summary"
+            android:dependency="lock_screen_notifications_bottom_anchored"
+            android:defaultValue="88"
+            settings:min="10"
+            android:max="100"
+            settings:interval="1"
+            settings:units="%" />
+
         <!-- Charging stats -->
         <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
             android:key="lockscreen_battery_info"
