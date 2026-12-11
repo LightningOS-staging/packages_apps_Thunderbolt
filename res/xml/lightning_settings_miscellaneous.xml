@@ -76,6 +76,20 @@
 
 
     <PreferenceCategory
+        android:key="miscellaneous_general_category"
+        android:title="@string/general_category_title">
+
+        <com.lightning.thunderbolt.preferences.SecureSettingPrimarySwitchPreference
+            android:key="smart_pixel_filter_enabled"
+            android:title="@string/smart_pixels_title"
+            android:summary="@string/smart_pixels_summary"
+            android:fragment="com.lightning.thunderbolt.fragments.miscellaneous.SmartPixels"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_th_shape" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="miscellaneous_developer_options_category"
         android:title="@string/miscellaneous_developer_options_category">
 
