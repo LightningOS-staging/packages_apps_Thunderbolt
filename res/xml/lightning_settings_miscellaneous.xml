@@ -129,6 +129,14 @@
             android:defaultValue="false"
             android:icon="@drawable/ic_tv_sub_mi_developer" />
 
+        <!-- Ignore window secure flags -->
+        <com.lightning.thunderbolt.preferences.GlobalSettingSwitchPreference
+            android:key="window_ignore_secure"
+            android:title="@string/miscellaneous_ignore_window_secure_title"
+            android:summary="@string/miscellaneous_ignore_window_secure_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_mi_developer" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
