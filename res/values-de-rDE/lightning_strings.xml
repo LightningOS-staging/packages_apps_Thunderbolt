@@ -1819,4 +1819,6 @@
     <string name="status_bar_data_disabled_icon_summary">Zeigt einen Indikator neben dem Signalsymbol an, wenn Daten deaktiviert sind</string>
     <string name="status_bar_4g_icon_title">4G-Symbol</string>
     <string name="status_bar_4g_icon_summary">\'LTE\' Symbol durch \'4G\' ersetzen</string>
+    <string name="status_bar_wifi_standard_icon_title">Wi-Fi standard</string>
+    <string name="status_bar_wifi_standard_icon_summary">WLAN-Standard neben dem Wi-Fi-Symbol anzeigen</string>
 </resources>

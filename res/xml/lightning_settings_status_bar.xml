@@ -177,6 +177,13 @@
             android:summary="@string/status_bar_4g_icon_summary"
             android:defaultValue="false" />
 
+        <!-- Wi-Fi standard icon -->
+        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
+            android:key="wifi_standard_icon"
+            android:title="@string/status_bar_wifi_standard_icon_title"
+            android:summary="@string/status_bar_wifi_standard_icon_summary"
+            android:defaultValue="false" />
+
         <!-- Colored icons -->
         <!--<com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
             android:key="statusbar_colored_icons"
