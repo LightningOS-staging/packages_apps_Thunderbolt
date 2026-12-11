@@ -1834,4 +1834,6 @@
 
     <string name="status_bar_data_disabled_icon_title">مؤشر تعطيل البيانات</string>
     <string name="status_bar_data_disabled_icon_summary">عرض مؤشر بجوار رمز الإشارة عند تعطيل البيانات</string>
+    <string name="status_bar_4g_icon_title">أيقونة 4G</string>
+    <string name="status_bar_4g_icon_summary">استبدل رمز \'LTE\' بـ \'4G\'</string>
 </resources>
