@@ -26,6 +26,7 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.widget.Toast
 
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 
 import com.android.settings.R
@@ -39,10 +40,14 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
 
     companion object {
         private const val KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image"
+        private const val KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode"
+        private const val KEY_CLOCK_COLOR = ClockColorPickerDialogFragment.KEY_CLOCK_COLOR
         private const val CUSTOM_IMAGE_REQUEST_CODE = 1001
     }
 
     private var mCustomImagePreference: Preference? = null
+    private var mClockColorModePref: ListPreference? = null
+    private var mClockColorPref: Preference? = null
     private val firstLaunch: Boolean 
         get() = Settings.System.getInt(requireContext().contentResolver, "custom_clock_disclaimer_dismissed", 0) == 0
 
@@ -50,6 +55,14 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
         super.onCreatePreferences(savedInstanceState, rootKey)
 
         mCustomImagePreference = findPreference(KEY_CUSTOM_AOD_IMAGE)
+        mClockColorModePref = findPreference(KEY_CLOCK_COLOR_MODE)
+        mClockColorPref = findPreference(KEY_CLOCK_COLOR)
+
+        mClockColorModePref?.let {
+            it.onPreferenceChangeListener = this
+            updateClockColorVisibility(it.value)
+        }
+        updateClockColorSummary()
 
         updateCustomImagePreference()
         if (firstLaunch) showDisclaimer()
@@ -62,6 +75,12 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
     }
 
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
+        if (preference.key == KEY_CLOCK_COLOR) {
+            val dialog = ClockColorPickerDialogFragment.newInstance()
+            dialog.setOnColorAppliedListener { updateClockColorSummary() }
+            dialog.show(childFragmentManager, ClockColorPickerDialogFragment.TAG)
+            return true
+        }
         if (preference.key == KEY_CUSTOM_AOD_IMAGE) {
             try {
                 val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
@@ -107,7 +126,27 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
+        if (preference == mClockColorModePref) {
+            updateClockColorVisibility(newValue as String)
+            return true
+        }
         return false
+    }
+
+    private fun updateClockColorVisibility(mode: String?) {
+        mClockColorPref?.isVisible = mode == "custom"
+    }
+
+    private fun updateClockColorSummary() {
+        val pref = mClockColorPref ?: return
+        val ctx = context ?: return
+        val argb = Settings.Secure.getIntForUser(
+            ctx.contentResolver,
+            KEY_CLOCK_COLOR,
+            ClockColorPickerDialogFragment.DEFAULT_COLOR_ARGB,
+            UserHandle.USER_CURRENT
+        )
+        pref.summary = String.format("#%06X", argb and 0x00FFFFFF)
     }
 
     private fun showDisclaimer() {
