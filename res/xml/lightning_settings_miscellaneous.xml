@@ -87,6 +87,14 @@
             android:defaultValue="false"
             android:icon="@drawable/ic_tv_sub_th_shape" />
 
+        <!-- Rotation button -->
+        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
+            android:key="enable_rotation_button"
+            android:title="@string/floating_rotation_button_title"
+            android:summary="@string/floating_rotation_button_summary"
+            android:defaultValue="true"
+            android:icon="@drawable/ic_tv_sub_th_navbar" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
