@@ -121,9 +121,13 @@
             android:defaultValue="true"
             android:icon="@drawable/ic_tv_sub_mi_screenshot" />
 
-
-
-
+        <!-- Allow application downgrade -->
+        <com.lightning.thunderbolt.preferences.GlobalSettingSwitchPreference
+            android:key="pm_downgrade_allowed"
+            android:title="@string/miscellaneous_app_downgrade_title"
+            android:summary="@string/miscellaneous_app_downgrade_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_mi_developer" />
 
     </PreferenceCategory>
 
