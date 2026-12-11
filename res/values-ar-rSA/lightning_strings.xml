@@ -1845,4 +1845,6 @@
     <string name="status_bar_location_privacy_indicator_summary">عرض مؤشر عندما يصل تطبيق إلى موقعك</string>
     <string name="status_bar_projection_privacy_indicator_title">عرض الشاشة</string>
     <string name="status_bar_projection_privacy_indicator_summary">عرض مؤشر عند عرض الشاشة</string>
+    <string name="quick_settings_data_usage_title">استخدام البيانات</string>
+    <string name="quick_settings_data_usage_summary">عرض ملخص استخدام البيانات في تذييل الإعدادات السريعة</string>
 </resources>

@@ -1826,4 +1826,6 @@ La barra de progreso cambia dinámicamente entre el estado multimedia y el de de
     <string name="status_bar_location_privacy_indicator_summary">Mostrar un indicador cuando una aplicación acceda a su ubicación</string>
     <string name="status_bar_projection_privacy_indicator_title">Proyección de pantalla</string>
     <string name="status_bar_projection_privacy_indicator_summary">Mostrar un indicador cuando se proyecta la pantalla</string>
+    <string name="quick_settings_data_usage_title">Uso de datos</string>
+    <string name="quick_settings_data_usage_summary">Mostrar resumen de uso de datos en la configuración rápida pie de página</string>
 </resources>

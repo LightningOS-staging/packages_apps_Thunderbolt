@@ -1823,4 +1823,6 @@
     <string name="status_bar_location_privacy_indicator_summary">当应用访问您的位置时显示指示器</string>
     <string name="status_bar_projection_privacy_indicator_title">屏幕投影方式</string>
     <string name="status_bar_projection_privacy_indicator_summary">当屏幕投影时显示指示器</string>
+    <string name="quick_settings_data_usage_title">流量使用</string>
+    <string name="quick_settings_data_usage_summary">在快速设置页脚显示数据使用情况摘要</string>
 </resources>

@@ -1828,4 +1828,6 @@
     <string name="status_bar_location_privacy_indicator_summary">Zeigt einen Indikator an, wenn eine App auf Ihren Standort zugreift</string>
     <string name="status_bar_projection_privacy_indicator_title">Bildschirmprojektion</string>
     <string name="status_bar_projection_privacy_indicator_summary">Zeigt einen Indikator an, wenn der Bildschirm projiziert wird</string>
+    <string name="quick_settings_data_usage_title">Datennutzung</string>
+    <string name="quick_settings_data_usage_summary">Datenverbrauchsübersicht in Schnelleinstellungsfusszeile anzeigen</string>
 </resources>
