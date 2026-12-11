@@ -1831,4 +1831,7 @@
     <string name="depth_wallpaper_offset_x_title">خصم أفقي لخلفية العمق</string>
     <string name="depth_wallpaper_offset_y_title">غلاف عمودي لخلفية العمق</string>
     <string name="depthwall_footer_text">تتيح ميزة خلفية العمق، المستوحاة من ميزة تقسيم عناصر الخلفية في نظام iOS، إمكانية وضع عنصر فوق ساعة شاشة القفل لإظهار تأثير عمق الخلفية.\n\nلإعداد ميزة خلفية العمق:\n1. عيّن خلفية تحتوي على العنصر المطلوب أو خلفية أخرى تريد أن يظهر العنصر فوقها.\n2. اختر صورة العنصر المراد تتبعها، وسيتم وضع هذه الصورة فوق ساعة شاشة القفل.\n3. عدّل الإزاحات والشفافية حسب احتياجاتك.</string>
+
+    <string name="status_bar_data_disabled_icon_title">مؤشر تعطيل البيانات</string>
+    <string name="status_bar_data_disabled_icon_summary">عرض مؤشر بجوار رمز الإشارة عند تعطيل البيانات</string>
 </resources>

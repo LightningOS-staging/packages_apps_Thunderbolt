@@ -56,6 +56,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
     private static final String TAG = "StatusBar";
 
     private static final String KEY_BLUETOOTH_BATTERY_STATUS = "bluetooth_show_battery";
+    private static final String KEY_DATA_DISABLED_ICON = "data_disabled_icon";
     private static final String KEY_CLOCK_CHIP = "statusbar_clock_chip";
 //    private static final String KEY_COLORED_ICONS = "statusbar_colored_icons";
     private static final String KEY_ICONS_CATEGORY = "status_bar_icons_category";
@@ -98,6 +99,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
     private LineageSystemSettingListPreference mQuickPulldown;
     private LineageSystemSettingListPreference mStatusBarClock;
     private PreferenceCategory mIconsCategory;
+    private SystemSettingSwitchPreference mDataDisabledIcon;
     private SystemSettingSwitchPreference mBluetoothBatteryStatus;
 //    private SystemSettingSwitchPreference mColoredIcons;
     private SystemSettingSwitchPreference mLogo;
@@ -163,6 +165,11 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
         if (!DeviceUtils.deviceSupportsBluetooth(context)) {
             mIconsCategory.removePreference(mBluetoothBatteryStatus);
+        }
+
+        mDataDisabledIcon = (SystemSettingSwitchPreference) findPreference(KEY_DATA_DISABLED_ICON);
+        if (!DeviceUtils.deviceSupportsMobileData(context)) {
+            mIconsCategory.removePreference(mDataDisabledIcon);
         }
 
         mClockChip = findPreference(KEY_CLOCK_CHIP);
@@ -570,6 +577,10 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
                     if (!DeviceUtils.deviceSupportsBluetooth(context)) {
                         keys.add(KEY_BLUETOOTH_BATTERY_STATUS);
+                    }
+
+                    if (!DeviceUtils.deviceSupportsMobileData(context)) {
+                        keys.add(KEY_DATA_DISABLED_ICON);
                     }
 
                     if (!TelephonyUtils.isVoiceCapable(context)) {

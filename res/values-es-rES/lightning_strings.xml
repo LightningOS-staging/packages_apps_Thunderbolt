@@ -1812,4 +1812,7 @@ La barra de progreso cambia dinámicamente entre el estado multimedia y el de de
     <string name="depth_wallpaper_offset_y_title">Desplazamiento vertical del fondo de pantalla</string>
     <string name="depthwall_footer_text">        La característica de fondo de pantalla profundo, inspirada en la Segmentación de fondos de pantalla de iOS, permite la superposición de un sujeto sobre el reloj de la pantalla de bloqueo para mostrar un efecto de profundidad de fondo.\n\nPara configurar la Característica de Fondo de pantalla:\n1. Define un fondo de pantalla con el tema o un fondo que quieres que el asunto esté por encima de.\n2. Seleccione una imagen del asunto a seguir, esta imagen se superpondrá sobre el reloj de la pantalla de bloqueo.\n3. Modifique los desplazamientos y opacidad según sus necesidades.
     </string>
+
+    <string name="status_bar_data_disabled_icon_title">Indicador de datos desactivado</string>
+    <string name="status_bar_data_disabled_icon_summary">Mostrar un indicador junto al icono de señal cuando los datos están deshabilitados</string>
 </resources>

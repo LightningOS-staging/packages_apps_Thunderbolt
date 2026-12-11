@@ -1975,4 +1975,7 @@
     <string name="activity_anim_perf_override_summary">Используйте оптимизированные анимации переходов между активностями</string>
     <string name="keyguard_scrim_transparent_title">Прозрачная сетка блокировки экрана</string>
     <string name="keyguard_scrim_transparent_summary">Скрыть слой затемнения обоев экрана блокировки</string>
+
+    <string name="status_bar_data_disabled_icon_title">Индикатор отключенной передачи данных</string>
+    <string name="status_bar_data_disabled_icon_summary">Показывать «x» на индикаторе сигнала, когда передача данных отключена</string>
 </resources>

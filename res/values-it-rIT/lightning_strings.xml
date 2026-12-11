@@ -1814,4 +1814,7 @@
     <string name="depth_wallpaper_offset_y_title">Spostamento verticale sfondo profondità</string>
     <string name="depthwall_footer_text">        La funzione di profondità di carta da parati, ispirato a iOS\'s Wallpaper Subject Segmentation, permette di sovrapporre un soggetto sopra l\'orologio della schermata di blocco per mostrare un effetto di profondità dello sfondo.\n\nPer impostare Profondità Wallpaper Caratteristica:\n1. Impostare uno sfondo con l\'oggetto o uno sfondo che si desidera l\'oggetto sopra di.\n2. Seleziona un\'immagine oggetto da tracciare, questa immagine sarà sovrapposta sopra l\'orologio della schermata di blocco.\n3. Modifica gli offset e l\'opacità in base alle tue esigenze.
     </string>
+
+    <string name="status_bar_data_disabled_icon_title">Indicatore dei dati disabilitati</string>
+    <string name="status_bar_data_disabled_icon_summary">Mostra un indicatore accanto all\'icona del segnale quando i dati sono disabilitati</string>
 </resources>
