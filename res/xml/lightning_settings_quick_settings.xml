@@ -59,4 +59,15 @@
     </PreferenceCategory>
 
     <!-- Lock screen -->
+    <PreferenceCategory
+        android:key="quick_settings_lock_screen_category"
+        android:title="@string/quick_settings_lock_screen_category">
+
+        <!-- Hide on secure lock screen -->
+        <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
+            android:key="enable_lockscreen_quick_settings"
+            android:title="@string/quick_settings_secure_lock_screen_title"
+            android:summary="@string/quick_settings_secure_lock_screen_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
 </PreferenceScreen>
