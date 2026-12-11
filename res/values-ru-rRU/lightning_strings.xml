@@ -1980,4 +1980,6 @@
     <string name="status_bar_data_disabled_icon_summary">Показывать «x» на индикаторе сигнала, когда передача данных отключена</string>
     <string name="status_bar_4g_icon_title">Значок 4G</string>
     <string name="status_bar_4g_icon_summary">"Замените значок 'LTE' на '4G'"</string>
+    <string name="status_bar_wifi_standard_icon_title">Wi-Fi стандарт</string>
+    <string name="status_bar_wifi_standard_icon_summary">Отображение стандарта Wi-Fi рядом со значком Wi-Fi</string>
 </resources>

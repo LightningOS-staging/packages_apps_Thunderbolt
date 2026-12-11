@@ -1827,4 +1827,6 @@ L\'appareil peut se connecter à ce point d\'accès.</item>
     <string name="status_bar_data_disabled_icon_summary">Afficher un indicateur à côté de l\'icône du signal lorsque les données sont désactivées</string>
     <string name="status_bar_4g_icon_title">Icône 4G</string>
     <string name="status_bar_4g_icon_summary">Remplacer l\'icône \'LTE\' par \'4G\'</string>
+    <string name="status_bar_wifi_standard_icon_title">Wi-Fi standard</string>
+    <string name="status_bar_wifi_standard_icon_summary">Afficher le standard Wi-Fi à côté de l\'icône Wi-Fi</string>
 </resources>
