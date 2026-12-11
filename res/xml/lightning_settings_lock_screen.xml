@@ -45,6 +45,13 @@
             android:icon="@drawable/ic_tv_sub_ls_nowplaying" />
 
         <!-- Edge light -->
+        <com.lightning.thunderbolt.preferences.SystemSettingPrimarySwitchPreference
+            android:key="edge_light_enabled"
+            android:title="@string/edge_light_title"
+            android:summary="@string/edge_light_summary"
+            android:fragment="com.lightning.thunderbolt.fragments.lockscreen.EdgeLightSettings"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_th_glymps" />
 
         <!-- Lockscreen Media Art -->
         <com.lightning.thunderbolt.preferences.SystemSettingPrimarySwitchPreference
