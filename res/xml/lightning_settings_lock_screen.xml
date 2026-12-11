@@ -65,6 +65,12 @@
             android:icon="@drawable/ic_tv_sub_ls_ambient" />
 
         <!-- Charging stats -->
+        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_battery_info"
+            android:title="@string/lock_screen_charging_stats_title"
+            android:summary="@string/lock_screen_charging_stats_summary"
+            android:defaultValue="true"
+            android:icon="@drawable/ic_tv_sub_ls_charging" />
 
         <!-- Remaining charging time -->
         <!--<com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
