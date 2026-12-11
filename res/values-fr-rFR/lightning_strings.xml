@@ -1836,4 +1836,6 @@ L\'appareil peut se connecter à ce point d\'accès.</item>
     <string name="status_bar_location_privacy_indicator_summary">Afficher un indicateur quand une application accède à votre position</string>
     <string name="status_bar_projection_privacy_indicator_title">Projection de l\'écran</string>
     <string name="status_bar_projection_privacy_indicator_summary">Afficher un indicateur lorsque l\'écran est projeté</string>
+    <string name="quick_settings_data_usage_title">Consommation des données</string>
+    <string name="quick_settings_data_usage_summary">Afficher le résumé de l\'utilisation des données dans le pied de page des paramètres rapides</string>
 </resources>

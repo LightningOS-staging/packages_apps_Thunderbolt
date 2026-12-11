@@ -1989,4 +1989,6 @@
     <string name="status_bar_location_privacy_indicator_summary">Отображение индикатора, когда приложение получает доступ к вашему местоположению</string>
     <string name="status_bar_projection_privacy_indicator_title">Экранная проекция</string>
     <string name="status_bar_projection_privacy_indicator_summary">Отображение индикатора во время проекции экрана</string>
+    <string name="quick_settings_data_usage_title">Трафик приложений</string>
+    <string name="quick_settings_data_usage_summary">Показывать статистику использования трафика в нижней части быстрых настроек</string>
 </resources>

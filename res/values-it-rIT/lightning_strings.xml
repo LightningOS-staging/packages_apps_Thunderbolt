@@ -1828,4 +1828,6 @@
     <string name="status_bar_location_privacy_indicator_summary">Mostra un indicatore quando un\'app accede alla tua posizione</string>
     <string name="status_bar_projection_privacy_indicator_title">Proiezione dello schermo</string>
     <string name="status_bar_projection_privacy_indicator_summary">Mostra un indicatore quando lo schermo viene proiettato</string>
+    <string name="quick_settings_data_usage_title">Utilizzo dati</string>
+    <string name="quick_settings_data_usage_summary">Visualizza il riepilogo utilizzo dati nel piè di pagina delle impostazioni rapide</string>
 </resources>
