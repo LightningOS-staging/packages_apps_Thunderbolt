@@ -47,6 +47,13 @@
         <!-- Edge light -->
 
         <!-- Lockscreen Media Art -->
+        <com.lightning.thunderbolt.preferences.SystemSettingPrimarySwitchPreference
+            android:key="ls_media_art_enabled"
+            android:title="@string/ls_media_art_title"
+            android:summary="@string/ls_media_art_summary"
+            android:fragment="com.lightning.thunderbolt.fragments.lockscreen.MediaArtSettings"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_qs_media" />
 
         <!-- Pulse music visualizer -->
 
