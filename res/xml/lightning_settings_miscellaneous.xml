@@ -137,6 +137,20 @@
             android:defaultValue="false"
             android:icon="@drawable/ic_tv_sub_mi_developer" />
 
+        <com.lightning.thunderbolt.preferences.GlobalSettingSwitchPreference
+            android:key="window_block_screenshot_detection"
+            android:title="@string/miscellaneous_block_screenshot_detection_title"
+            android:summary="@string/miscellaneous_block_screenshot_detection_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_mi_developer" />
+
+        <com.lightning.thunderbolt.preferences.GlobalSettingSwitchPreference
+            android:key="window_block_screenrecord_detection"
+            android:title="@string/miscellaneous_block_screenrecord_detection_title"
+            android:summary="@string/miscellaneous_block_screenrecord_detection_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_mi_developer" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
