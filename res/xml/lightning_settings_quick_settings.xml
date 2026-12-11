@@ -13,6 +13,13 @@
         android:title="@string/quick_settings_interface_category">
 
         <!-- QS Header -->
+        <com.lightning.thunderbolt.preferences.SystemSettingPrimarySwitchPreference
+            android:key="status_bar_custom_header"
+            android:title="@string/quick_settings_header_image_title"
+            android:summary="@string/quick_settings_header_image_summary"
+            android:fragment="com.lightning.thunderbolt.fragments.quicksettings.QsHeaderImageSettings"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_tv_sub_qs_panel" />
 
         <com.lightning.thunderbolt.preferences.SystemSettingListPreference
             android:key="qs_header_clock_style"
