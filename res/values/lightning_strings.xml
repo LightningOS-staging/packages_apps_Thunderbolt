@@ -2023,5 +2023,7 @@
     <string name="extreme_refresh_rate_summary">Force highest refresh rate for all apps</string>
     <string name="extreme_refresh_rate_warning">This will ensure system select highest refresh rate, ignoring user selected and app preferred options. Apps that require specific refresh rate may run abnormally.</string>
     <string name="confirm_before_enable_title">Continue to enable?</string>
+    <string name="low_power_refresh_rate_title">Limit refresh rate in battery saver</string>
+    <string name="low_power_refresh_rate_summary">Cap the display at 60 Hz while battery saver is on</string>
 
 </resources>
