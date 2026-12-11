@@ -76,6 +76,18 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="lock_screen_custom_clock_animation_category"
+        android:title="@string/lockscreen_custom_clock_animation_category_title">
+
+        <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_custom_clock_aod_anim"
+            android:title="@string/lockscreen_custom_clock_aod_anim_title"
+            android:summary="@string/lockscreen_custom_clock_aod_anim_summary"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
 
     <com.lightning.thunderbolt.preferences.SystemSettingPrimarySwitchPreference
         android:key="lockscreen_widgets_enabled"
