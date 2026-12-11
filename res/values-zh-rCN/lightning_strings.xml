@@ -1816,4 +1816,11 @@
     <string name="status_bar_4g_icon_summary">将“LTE”图标替换为“4G”</string>
     <string name="status_bar_wifi_standard_icon_title">Wi-Fi standard</string>
     <string name="status_bar_wifi_standard_icon_summary">在 Wi-Fi 图标下显示Wi-Fi 标准</string>
+    <string name="status_bar_privacy_indicators_category">隐私指示器</string>
+    <string name="status_bar_mic_camera_privacy_indicator_title">麦克风 &amp; 相机</string>
+    <string name="status_bar_mic_camera_privacy_indicator_summary">当应用访问麦克风或摄像头时显示指示器</string>
+    <string name="status_bar_location_privacy_indicator_title">地点</string>
+    <string name="status_bar_location_privacy_indicator_summary">当应用访问您的位置时显示指示器</string>
+    <string name="status_bar_projection_privacy_indicator_title">屏幕投影方式</string>
+    <string name="status_bar_projection_privacy_indicator_summary">当屏幕投影时显示指示器</string>
 </resources>

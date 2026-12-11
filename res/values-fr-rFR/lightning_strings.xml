@@ -1829,4 +1829,11 @@ L\'appareil peut se connecter à ce point d\'accès.</item>
     <string name="status_bar_4g_icon_summary">Remplacer l\'icône \'LTE\' par \'4G\'</string>
     <string name="status_bar_wifi_standard_icon_title">Wi-Fi standard</string>
     <string name="status_bar_wifi_standard_icon_summary">Afficher le standard Wi-Fi à côté de l\'icône Wi-Fi</string>
+    <string name="status_bar_privacy_indicators_category">Indicateurs de confidentialité</string>
+    <string name="status_bar_mic_camera_privacy_indicator_title">Micro &amp; caméra</string>
+    <string name="status_bar_mic_camera_privacy_indicator_summary">Afficher un indicateur lorsqu\'une application accède au microphone ou à la caméra</string>
+    <string name="status_bar_location_privacy_indicator_title">Localisation</string>
+    <string name="status_bar_location_privacy_indicator_summary">Afficher un indicateur quand une application accède à votre position</string>
+    <string name="status_bar_projection_privacy_indicator_title">Projection de l\'écran</string>
+    <string name="status_bar_projection_privacy_indicator_summary">Afficher un indicateur lorsque l\'écran est projeté</string>
 </resources>
