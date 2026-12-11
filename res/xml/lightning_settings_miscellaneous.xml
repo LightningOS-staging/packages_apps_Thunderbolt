@@ -95,6 +95,14 @@
             android:defaultValue="true"
             android:icon="@drawable/ic_tv_sub_th_navbar" />
 
+        <!-- Screen refresh rate -->
+        <Preference
+            android:key="screen_refresh_rate_settings"
+            android:title="@string/screen_refresh_rate_title"
+            android:summary="@string/per_app_refresh_rate_summary"
+            android:fragment="com.lightning.thunderbolt.fragments.refreshrate.ScreenRefreshRateFragment"
+            android:icon="@drawable/ic_tv_sub_th_motion" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
