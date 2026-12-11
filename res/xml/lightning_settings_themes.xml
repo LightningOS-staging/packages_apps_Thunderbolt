@@ -79,6 +79,13 @@
             android:icon="@drawable/ic_tv_sub_th_motion" />
 
         <!-- Screen off animation -->
+        <com.lightning.thunderbolt.preferences.SystemSettingListPreference
+            android:key="screen_off_animation"
+            android:title="@string/themes_screen_off_animation_title"
+            android:entries="@array/themes_screen_off_animation_entries"
+            android:entryValues="@array/themes_screen_off_animation_values"
+            android:defaultValue="0"
+            android:icon="@drawable/ic_tv_sub_th_fluid" />
 
         <!-- Udfps animation -->
         <Preference
