@@ -21,22 +21,6 @@
             android:defaultValue="false"
             android:icon="@drawable/ic_tv_sub_qs_panel" />
 
-        <com.lightning.thunderbolt.preferences.SystemSettingListPreference
-            android:key="qs_header_clock_style"
-            android:title="@string/qs_header_clock_style_title"
-            android:entries="@array/qs_header_clock_style_entries"
-            android:entryValues="@array/qs_header_clock_style_values"
-            android:summary="%s"
-            android:defaultValue="0"
-            android:icon="@drawable/ic_tv_sub_qs_clock" />
-
-        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
-            android:key="qs_stock_media_player"
-            android:title="@string/stock_qs_media_player"
-            android:summary="@string/stock_qs_media_player_summary"
-            android:defaultValue="false"
-            android:icon="@drawable/ic_tv_sub_qs_media" />
-
         <!-- Waveform seekbar -->
         <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
             android:key="media_waveform_seekbar"
@@ -60,16 +44,37 @@
             android:defaultValue="false" />
     </PreferenceCategory>
 
-    <!-- Panel Customisations -->
+    <!-- Brightness slider -->
     <PreferenceCategory
-        android:key="ax_qs_panel_customisations_category">
+        android:key="quick_settings_brightness_category"
+        android:title="@string/quick_settings_brightness_slider_category">
 
-        <Preference
-            android:key="ax_qs_panel_customisations"
-            android:title="@string/ax_qs_panel_customisations_title"
-            android:summary="@string/ax_qs_panel_customisations_summary"
-            android:fragment="com.lightning.thunderbolt.fragments.quicksettings.PanelCustomisations"
-            android:icon="@drawable/ic_tv_sub_qs_panel" />
+        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
+            android:key="qs_brightness_slider_haptic"
+            android:title="@string/quick_settings_brightness_slider_haptic_title"
+            android:summary="@string/quick_settings_brightness_slider_haptic_summary"
+            android:defaultValue="true" />
+
+        <lineageos.preference.LineageSecureSettingSwitchPreference
+            android:key="qs_show_auto_brightness"
+            android:title="@string/quick_settings_auto_brightness_icon_title"
+            android:summary="@string/quick_settings_auto_brightness_icon_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="quick_settings_appearance_category"
+        android:title="@string/ax_qs_appearance_category">
+
+        <com.lightning.thunderbolt.preferences.SecureSettingSeekBarPreference
+            android:key="system_blur_radius_pct"
+            android:title="@string/ax_qs_blur_radius_title"
+            android:summary="@string/ax_qs_blur_radius_summary"
+            settings:units="%"
+            settings:min="0"
+            android:max="100"
+            settings:interval="5"
+            android:defaultValue="80" />
     </PreferenceCategory>
 
     <!-- Lock screen -->

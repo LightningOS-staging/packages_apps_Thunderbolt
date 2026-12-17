@@ -722,26 +722,12 @@
     <string name="network_traffic_hidearrow_summary">Hide the network traffic indicator arrows</string>
 
     <!-- Status bar/Dynamic Bar -->
-    <string name="dynamic_bar">Dynamic Bar</string>
-    <string name="dynamic_bar_summary">Smart status bar chip for active events like recording, media, timers, and more</string>
-    <string name="dynamic_bar_enable_summary">Show a dynamic chip in the status bar for live events</string>
-    <string name="dynamic_bar_keyguard_enable">Dynamic Bar on lock screen</string>
-    <string name="dynamic_bar_keyguard_enable_summary">Replace the keyguard indication with a Dynamic Bar chip on the lock screen</string>
-    <string name="dynamic_bar_keyguard_battery_chip">Battery info on lock screen</string>
-    <string name="dynamic_bar_keyguard_battery_chip_disabled">Never show</string>
-    <string name="dynamic_bar_keyguard_battery_chip_charging">Only when charging</string>
-    <string name="dynamic_bar_keyguard_battery_chip_always">Always show</string>
     <string name="dynamic_bar_keyguard_compact_chip">Compact lock screen chip</string>
     <string name="dynamic_bar_keyguard_compact_chip_summary">Always use compact chip style on the lock screen. When disabled, compact mode is only used when space is limited.</string>
-    <string name="dynamic_bar_events">Events</string>
     <string name="dynamic_bar_event_audio_recording">Audio recording</string>
     <string name="dynamic_bar_event_audio_recording_summary">Voice recorder and audio capture</string>
     <string name="dynamic_bar_event_media">Media playback</string>
     <string name="dynamic_bar_event_media_summary">Now playing music and audio controls</string>
-    <string name="dynamic_bar_event_notification">Notifications</string>
-    <string name="dynamic_bar_event_notification_summary">Incoming notification alerts</string>
-    <string name="dynamic_bar_compact_notifications">Compact notifications</string>
-    <string name="dynamic_bar_compact_notifications_summary">Show notifications as a small chip first; tap to expand</string>
     <string name="dynamic_bar_event_timer">Timer</string>
     <string name="dynamic_bar_event_timer_summary">Countdown timer from the Clock app</string>
     <string name="dynamic_bar_event_stopwatch">Stopwatch</string>
@@ -777,12 +763,7 @@
     <string name="dynamic_bar_guide_dismiss">Swipe the expanded card away to dismiss it. The event continues in the background</string>
     <string name="dynamic_bar_guide_keyguard">The Dynamic Bar chip also appears at the bottom of the lock screen with playback controls and quick actions</string>
     <string name="dynamic_bar_guide_chip_title">Chip appearance</string>
-    <string name="dynamic_bar_guide_swipe_title">Swipe between chips</string>
-    <string name="dynamic_bar_guide_expand_title">Tap to expand</string>
     <string name="dynamic_bar_guide_dismiss_title">Swipe to dismiss</string>
-    <string name="dynamic_bar_guide_keyguard_title">Lock screen chip</string>
-    <string name="dynamic_bar_footer_title">About Dynamic Bar</string>
-    <string name="dynamic_bar_footer_body">Dynamic Bar transforms your status bar into an interactive hub. Chips appear and animate based on system events, giving you at-a-glance info without interrupting your workflow.\n\nEach event type has its own accent color and expanded card with quick actions.</string>
 
     <!-- Status bar/Cutout progress ring -->
     <string name="cutout_progress_title">Cutout progress ring</string>
@@ -964,15 +945,8 @@
 
     <!-- Quick settings/Brightness slider -->
     <string name="quick_settings_brightness_slider_category">Brightness slider</string>
-    <string name="quick_settings_show_brightness_slider_title">Brightness slider</string>
-    <string name="quick_settings_show_brightness_slider_never">Never show</string>
-    <string name="quick_settings_show_brightness_slider_expanded">Show when expanded</string>
-    <string name="quick_settings_show_brightness_slider_always">Always show</string>
     <string name="quick_settings_show_brightness_percentage_title">Brightness percentage</string>
     <string name="quick_settings_show_brightness_percentage_summary">Show brightness percentage next to the slider</string>
-    <string name="quick_settings_brightness_slider_position_title">Slider position</string>
-    <string name="quick_settings_brightness_slider_position_top">Top</string>
-    <string name="quick_settings_brightness_slider_position_bottom">Bottom</string>
     <string name="quick_settings_auto_brightness_icon_title">Auto-brightness icon</string>
     <string name="quick_settings_auto_brightness_icon_summary">Show adaptive brightness toggle next to the slider</string>
     <string name="quick_settings_brightness_slider_haptic_title">Haptic feedback</string>
@@ -1041,11 +1015,6 @@
     <string name="quick_settings_footer_settings_icon_title">Settings shortcut</string>
     <string name="qs_split_shade_enabled_title">Split shade in landscape</string>
     <string name="qs_split_shade_enabled_summary">Enable experimental split shade quick settings in landscape. May break landscape heads-up notifications</string>
-    <string name="qs_header_clock_style_title">QS header clock style</string>
-    <string name="qs_header_style1">Chip</string>
-    <string name="qs_header_style2">Oxygen</string>
-    <string name="qs_header_style3">Analog</string>
-    <string name="qs_header_style4">Simple</string>
     <string name="qs_compact_media_player_mode_title">Compact media player</string>
     <string name="qs_compact_media_player_mode_summary">Use compact mode for the quick settings media player</string>
     <string name="qs_show_media_player_title">Media player position</string>
@@ -1818,8 +1787,6 @@
     <string name="ios_style_summary">Show iOS-style brightness, volume sliders and music player in expanded quick settings</string>
 
     <!-- Stock Music Player -->
-    <string name="stock_qs_media_player">Disable Stock QS media player</string>
-    <string name="stock_qs_media_player_summary">Show the default Android media player carousel in Quick Settings</string>
 
     <!-- QuickSwitch -->
     <string name="quickswitch_launcher_title">Quick Switch</string>
@@ -1833,34 +1800,7 @@
     </string>
 
     <!-- Dynamic island -->
-    <string name="status_bar_dynamic_island_title">Dynamic island</string>
-    <string name="status_bar_dynamic_island_summary">Configure the island and choose which features can appear</string>
-    <string name="dynamic_island_footer_title">About Dynamic Island</string>
-    <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
-    <string name="dynamic_island_master_summary">Master switch for all Dynamic Island chips</string>
-    <string name="dynamic_island_features_title">Features</string>
-    <string name="dynamic_island_media_controls_title">Media controls</string>
-    <string name="dynamic_island_media_controls_summary">Show playback controls and artwork in the island</string>
-    <string name="dynamic_island_screen_recording_title">Screen recording</string>
-    <string name="dynamic_island_screen_recording_summary">Show the recording timer and controls in the island</string>
-    <string name="dynamic_island_alarms_title">Alarms</string>
-    <string name="dynamic_island_alarms_summary">Show your next alarm or active alarm notification in the island</string>
-    <string name="dynamic_island_flashlight_title">Flashlight</string>
-    <string name="dynamic_island_flashlight_summary">Show flashlight status in the island when it is enabled</string>
-    <string name="dynamic_island_stopwatch_title">Stopwatch</string>
-    <string name="dynamic_island_stopwatch_summary">Show stopwatch progress and controls in the island</string>
-    <string name="dynamic_island_live_scores_title">Live scores</string>
-    <string name="dynamic_island_live_scores_summary">Show live scores for sports in the island for apps that give live score notification.</string>
-    <string name="dynamic_island_lyrics_title">Show lyrics</string>
-    <string name="dynamic_island_lyrics_summary">Show lyrics for supported apps in a card below the music card in the island</string>
-    <string name="dynamic_island_customization_title">Dynamic Island Customization</string>
-    <string name="dynamic_island_width_scale_title">Width Scale</string>
-    <string name="dynamic_island_height_scale_title">Height Scale</string>
-    <string name="dynamic_island_popup_color_mode_title">Popup background</string>
     <string name="dynamic_island_popup_color_mode_summary">Choose how expanded popups look: default, blurred wallpaper, or solid black</string>
-    <string name="dynamic_island_popup_color_mode_entry_default">Default</string>
-    <string name="dynamic_island_popup_color_mode_entry_blur">Blur</string>
-    <string name="dynamic_island_popup_color_mode_entry_solid_black">Solid black</string>
 
     <string name="lightning_fluid_animation_title">Lightning Fluid Animation</string>
     <string name="lightning_fluid_animation_summary">Spring-based physics motion throughout the system</string>
@@ -1877,64 +1817,17 @@
 
     <!-- Axion Quick Settings -->
     <string name="qs_settings_category">QS Settings</string>
-    <string name="ax_qs_panel_customisations_title">Panel Customisations</string>
-    <string name="ax_qs_panel_customisations_summary">Customize the Quick Settings panel</string>
-    <string name="moduler_qs_enabled_title">Moduler Quick Settings</string>
-    <string name="moduler_qs_enabled_summary">Use the separate Quick Settings layout. Requires a SystemUI restart.</string>
-    <string name="qs_split_shade_title">Panel Mode</string>
-    <string name="qs_split_shade_together">Together</string>
-    <string name="qs_split_shade_separate">Separate</string>
-    <string name="ax_qs_panel_category">Panel</string>
-    <string name="ax_qs_quick_panel_on_left_title">Quick Settings Side</string>
     <string name="ax_qs_quick_panel_on_left_summary">Choose which side pulls down Quick Settings in separate mode</string>
-    <string name="ax_qs_quick_panel_right">Right</string>
-    <string name="ax_qs_quick_panel_left">Left</string>
 
-    <string name="ax_qqs_category">Quick Quick Settings</string>
-    <string name="ax_qqs_tile_columns_title">QQS Columns</string>
-    <string name="ax_qqs_tile_rows_title">QQS Rows</string>
-    <string name="ax_qqs_control_columns_title">QQS Control Columns</string>
 
-    <string name="ax_qs_category">Quick Settings</string>
-    <string name="ax_qs_tile_columns_title">QS Columns</string>
-    <string name="ax_qs_tile_rows_title">QS Rows</string>
-    <string name="ax_qs_control_columns_title">QS Control Columns</string>
-    <string name="ax_qs_show_tile_labels_title">Show Tile Labels</string>
-    <string name="ax_qs_show_tile_labels_summary">Display text labels beneath quick settings tiles</string>
-    <string name="ax_qs_show_weather_title">Show Weather</string>
-    <string name="ax_qs_show_weather_summary">Display weather information in the Quick Settings header (requires OmniJaws to be installed and enabled)</string>
 
-    <string name="ax_qs_sliders_category">Sliders</string>
-    <string name="ax_qs_brightness_vertical_slider_style_title">Brightness Slider Style</string>
-    <string name="ax_qs_volume_vertical_slider_style_title">Volume Slider Style</string>
-    <string name="ax_qqs_brightness_vertical_slider_style_title">QQS Brightness Slider Style</string>
-    <string name="ax_qqs_volume_vertical_slider_style_title">QQS Volume Slider Style</string>
-    <string name="ax_qs_slider_style_m3">Material 3 Expressive</string>
-    <string name="ax_qs_slider_style_platform">Platform</string>
-    <string name="ax_qs_slider_style_rounded_square">Rounded square</string>
-    <string name="ax_qs_tile_shape_title">Tile shape</string>
-    <string name="ax_qs_tile_shape_pill">Pill</string>
-    <string name="ax_qs_tile_shape_rounded_square">Rounded square</string>
-    <string name="ax_qs_tile_shape_dynamic">Dynamic (pill when active)</string>
-    <string name="ax_qs_tile_gap_title">Tile gap</string>
-    <string name="ax_qs_tile_gap_summary">Space between tiles and controls</string>
-    <string name="ax_qs_side_padding_title">Side padding</string>
-    <string name="ax_qs_side_padding_summary">Space between panel contents and screen edges</string>
-    <string name="ax_qs_top_padding_title">Top spacing</string>
-    <string name="ax_qs_top_padding_summary">Space below the clock and status icons</string>
-    <string name="qs_tile_icon_shape_title">QS tile icon shape</string>
-    <string name="qs_tile_icon_shape_summary">Shape used behind quick settings tile icons</string>
 
     <string name="ax_qs_appearance_category">Appearance</string>
     <string name="ax_qs_blur_radius_title">QS Blur Radius</string>
     <string name="ax_qs_blur_radius_summary">Adjust backdrop blur intensity behind Quick Settings</string>
 
-    <string name="ax_qs_layout_category">Layout</string>
     <string name="ax_qs_tile_layout_info_title">Tile Order &amp; Spans</string>
     <string name="ax_qs_tile_layout_info_summary">Tiles can be reordered and resized (1x1, 2x1, 4x1) directly in Quick Settings via the Edit button</string>
-    <string name="ax_qs_reset_layout_title">Reset Tile Layout</string>
-    <string name="ax_qs_reset_layout_summary">Restore tile order and spans back to default</string>
-    <string name="ax_qs_reset_layout_done">Tile layout restored to default</string>
     <string name="light_brightness_normal">Normal</string>
     <string name="light_brightness_zen">Do not disturb</string>
     <string name="tb_tab_style">Style</string>

@@ -47,16 +47,13 @@
 
     <string name="tb_on">On</string>
     <string name="tb_off">Off</string>
-    <string name="tb_open">Open</string>
 
     <string name="tb_card_wallpaper_colours">Wallpaper colours</string>
-    <string name="tb_card_dynamic_bar">Dynamic bar</string>
     <string name="tb_card_now_playing">Now Playing</string>
     <string name="tb_card_network_traffic">Network traffic</string>
     <string name="tb_card_depth_wallpaper">Depth wallpaper</string>
     <string name="tb_card_ambient_wallpaper">Ambient wallpaper</string>
     <string name="tb_card_charging_time">Charging time</string>
-    <string name="tb_card_dynamic_island">Dynamic island</string>
     <string name="tb_card_cutout_ring">Cutout ring</string>
 
     <string name="tb_tile_colours_sub">Monet · <xliff:g id="style">%1$s</xliff:g></string>

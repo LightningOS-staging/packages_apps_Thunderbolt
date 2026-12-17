@@ -823,8 +823,6 @@ final class ThunderboltBlocks implements LightningPages.Extension {
                         setWallpaperColours(!wallpaper);
                         rebuild();
                     }));
-            cards.add(toggleCard(R.drawable.ic_tb_data_usage, R.string.tb_card_dynamic_bar,
-                    "ax_dynamic_bar_enabled", true));
             cards.add(toggleCard(R.drawable.ic_lt_music_note, R.string.tb_card_now_playing,
                     "nowplaying_enabled", false));
             cards.add(toggleCard(R.drawable.ic_tb_swap_vert, R.string.tb_card_network_traffic,
@@ -1284,10 +1282,6 @@ final class ThunderboltBlocks implements LightningPages.Extension {
 
             label(R.string.tb_label_features);
             final List<Card> cards = new ArrayList<>();
-            cards.add(new Card(R.drawable.ic_tb_view_compact, str(R.string.tb_card_dynamic_island),
-                    str(R.string.tb_open), false, () -> click("status_bar_dynamic_island")));
-            cards.add(toggleCard(R.drawable.ic_tb_data_usage, R.string.tb_card_dynamic_bar,
-                    "ax_dynamic_bar_enabled", true));
             cards.add(toggleCard(R.drawable.ic_tb_radio_button_checked,
                     R.string.tb_card_cutout_ring, "cutout_progress_enabled", true));
             cards.add(toggleCard(R.drawable.ic_tb_swap_vert, R.string.tb_card_network_traffic,

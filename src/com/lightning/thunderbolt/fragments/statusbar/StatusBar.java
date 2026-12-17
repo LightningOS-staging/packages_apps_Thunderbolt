@@ -65,7 +65,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
     private static final String STATUS_BAR_CARRIER_KEY = "status_bar_carrier_key";
     private static final String CARRIER_NAME = "lockscreen_show_carrier";
     private static final String CUSTOM_CARRIER_LABEL = "lockscreen_show_custom_carrier_text";
-    private static final String DYNAMIC_ISLAND = "status_bar_dynamic_island";
     private static final String LOGO_ENABLED = "status_bar_logo";
     private static final String LOGO_POSITION = "status_bar_logo_position";
     private static final String LOGO_COLOR = "status_bar_logo_color";
@@ -117,7 +116,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
     private SystemSettingListPreference mCarrierMode;
     private Preference mCustomCarrierTextPref;
-    private Preference mDynamicIsland;
     private String mCustomCarrierText;
 
     @Override
@@ -144,8 +142,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
             mStatusBarClock.setEntries(R.array.status_bar_clock_position_entries_notch);
             mStatusBarClock.setEntryValues(R.array.status_bar_clock_position_values_notch);
         }
-
-        mDynamicIsland = findPreference(DYNAMIC_ISLAND);
 
         mQuickPulldown =
                 (LineageSystemSettingListPreference) findPreference(QUICK_PULLDOWN);
