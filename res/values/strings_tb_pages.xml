@@ -27,7 +27,6 @@
     <string name="tb_spoofing_title">Spoofing</string>
     <string name="tb_spoofing_sub">Play Integrity and device identity</string>
 
-    <string name="tb_look_label">Active look</string>
     <string name="tb_look_wallpaper">From your wallpaper</string>
     <string name="tb_look_custom">Custom seed #<xliff:g id="hex">%1$s</xliff:g></string>
     <string name="tb_look_edit">Edit</string>
@@ -81,8 +80,6 @@
     <string name="tb_seed_teal">Teal</string>
     <string name="tb_seed_olive">Olive</string>
 
-    <string name="tb_preview_weather">28° Sunny</string>
-    <string name="tb_preview_now_playing">Now Playing</string>
     <string name="tb_bar_hint">Live preview · changes apply to the status bar right away</string>
     <string name="tb_bar_traffic" translatable="false">1.2\nMB/s</string>
 

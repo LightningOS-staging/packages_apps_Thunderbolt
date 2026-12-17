@@ -13,7 +13,6 @@ import android.bluetooth.BluetoothManager;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -717,106 +716,28 @@ final class ThunderboltBlocks implements LightningPages.Extension {
         private void buildHome() {
             final JSONObject json = theme();
             final boolean wallpaper = usesWallpaper(json);
-            final LinearLayout look = card(16, 16, false);
-            final FrameLayout phone = new FrameLayout(mContext);
-            final GradientDrawable frame = round(system(mDark
-                    ? android.R.color.system_accent1_800 : android.R.color.system_accent1_100), 24);
-            frame.setStroke(dp(3), mOnSurface);
-            phone.setBackground(frame);
-            final int onScreen = system(mDark ? android.R.color.system_accent1_100
-                    : android.R.color.system_accent1_900);
-            final LinearLayout screen = new LinearLayout(mContext);
-            screen.setOrientation(LinearLayout.VERTICAL);
-            screen.setPadding(dp(12), dp(14), dp(12), dp(12));
-            final Date now = new Date();
-            final String time = DateFormat.format(DateFormat.is24HourFormat(mContext)
-                    ? "HH\nmm" : "hh\nmm", now).toString();
-            final TextView clock = text(time, 32, 300, onScreen);
-            clock.setFontVariationSettings("'wdth' 125, 'wght' 300");
-            clock.setLineSpacing(0, 0.92f);
-            screen.addView(clock);
-            final TextView date = text(DateFormat.format(str(R.string.tb_look_date_pattern), now),
-                    9, 700, onScreen);
-            date.setAlpha(0.8f);
-            final LinearLayout.LayoutParams dateParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            dateParams.topMargin = dp(6);
-            screen.addView(date, dateParams);
-            screen.addView(new View(mContext), new LinearLayout.LayoutParams(1, 0, 1f));
-            final int[] tiles = {system(android.R.color.system_accent1_600), mSurface,
-                    system(android.R.color.system_accent3_200),
-                    system(android.R.color.system_accent1_600)};
-            for (int r = 0; r < 2; r++) {
-                final LinearLayout row = new LinearLayout(mContext);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                row.setBaselineAligned(false);
-                for (int c = 0; c < 2; c++) {
-                    final View tile = new View(mContext);
-                    tile.setBackground(round(tiles[r * 2 + c], (r + c) % 2 == 0 ? 12 : 8));
-                    final LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, dp(24),
-                            1f);
-                    if (c == 0) {
-                        tp.setMarginEnd(dp(5));
-                    }
-                    row.addView(tile, tp);
-                }
-                final LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                if (r == 1) {
-                    rp.topMargin = dp(5);
-                }
-                screen.addView(row, rp);
-            }
-            phone.addView(screen, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            phone.setClipToOutline(true);
-            look.addView(phone, new LinearLayout.LayoutParams(dp(118), dp(218)));
-
+            final LinearLayout look = card(20, 20, true);
+            final LinearLayout top = new LinearLayout(mContext);
+            top.setOrientation(LinearLayout.HORIZONTAL);
+            top.setBaselineAligned(false);
+            top.setGravity(Gravity.CENTER_VERTICAL);
             final LinearLayout side = new LinearLayout(mContext);
             side.setOrientation(LinearLayout.VERTICAL);
-            final TextView label = text(str(R.string.tb_look_label), 11, 800, mOnVariant);
-            label.setAllCaps(true);
-            label.setLetterSpacing(0.15f);
-            side.addView(label);
-            final TextView name = text(styleName(), 26, 720, mOnSurface);
+            final TextView name = text(styleName(), 24, 720, mOnSurface);
             name.setFontVariationSettings("'wdth' 110, 'wght' 720");
-            final LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            nameParams.topMargin = dp(4);
-            side.addView(name, nameParams);
+            side.addView(name);
             final String source = wallpaper ? str(R.string.tb_look_wallpaper)
                     : mContext.getString(R.string.tb_look_custom, json.optString(SEED_KEY,
                             hex(system(android.R.color.system_accent1_600))));
             final TextView sub = text(source, 13, 400, mOnVariant);
             final LinearLayout.LayoutParams subParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            subParams.topMargin = dp(4);
+            subParams.topMargin = dp(2);
             side.addView(sub, subParams);
-            final LinearLayout dots = new LinearLayout(mContext);
-            dots.setOrientation(LinearLayout.HORIZONTAL);
-            dots.setBaselineAligned(false);
-            final int[] swatches = {android.R.color.system_accent1_600,
-                    android.R.color.system_accent2_500, android.R.color.system_accent3_600,
-                    android.R.color.system_neutral1_500, android.R.color.system_neutral2_500};
-            for (int i = 0; i < swatches.length; i++) {
-                final View dot = new View(mContext);
-                final GradientDrawable circle = new GradientDrawable();
-                circle.setShape(GradientDrawable.OVAL);
-                circle.setColor(system(swatches[i]));
-                circle.setStroke(dp(2), mSurface);
-                dot.setBackground(circle);
-                final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(28),
-                        dp(28));
-                if (i > 0) {
-                    params.setMarginStart(dp(4));
-                }
-                dots.addView(dot, params);
-            }
-            final LinearLayout.LayoutParams dotsParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            dotsParams.topMargin = dp(12);
-            side.addView(dots, dotsParams);
-            side.addView(new View(mContext), new LinearLayout.LayoutParams(1, 0, 1f));
+            final LinearLayout.LayoutParams sideParams = new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            sideParams.setMarginEnd(dp(12));
+            top.addView(side, sideParams);
             final LinearLayout buttons = new LinearLayout(mContext);
             buttons.setOrientation(LinearLayout.HORIZONTAL);
             buttons.setBaselineAligned(false);
@@ -824,7 +745,8 @@ final class ThunderboltBlocks implements LightningPages.Extension {
             edit.setOrientation(LinearLayout.HORIZONTAL);
             edit.setBaselineAligned(false);
             edit.setGravity(Gravity.CENTER);
-            edit.setBackground(pressable(round(mAccent, 22)));
+            edit.setPadding(dp(18), 0, dp(18), 0);
+            edit.setBackground(pressable(round(mAccent, 24)));
             edit.addView(icon(R.drawable.ic_lt_palette, 18, mOnAccent));
             final TextView editLabel = text(str(R.string.tb_look_edit), 14, 700, mOnAccent);
             final LinearLayout.LayoutParams editLabelParams = new LinearLayout.LayoutParams(
@@ -834,9 +756,10 @@ final class ThunderboltBlocks implements LightningPages.Extension {
             edit.setClickable(true);
             edit.setFocusable(true);
             edit.setOnClickListener(v -> launch(ThunderboltPages.FRAGMENT_COLOURS));
-            buttons.addView(edit, new LinearLayout.LayoutParams(0, dp(44), 1f));
+            buttons.addView(edit, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(48)));
             final FrameLayout shuffle = new FrameLayout(mContext);
-            shuffle.setBackground(pressable(round(mContainerHigh, 22)));
+            shuffle.setBackground(pressable(round(mContainerHigh, 24)));
             shuffle.addView(icon(R.drawable.ic_tb_shuffle, 20, mOnSurface),
                     new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
             shuffle.setClickable(true);
@@ -853,15 +776,42 @@ final class ThunderboltBlocks implements LightningPages.Extension {
                 setSeed(SEEDS[next]);
                 rebuild();
             });
-            final LinearLayout.LayoutParams shuffleParams = new LinearLayout.LayoutParams(dp(44),
-                    dp(44));
+            final LinearLayout.LayoutParams shuffleParams = new LinearLayout.LayoutParams(dp(48),
+                    dp(48));
             shuffleParams.setMarginStart(dp(6));
             buttons.addView(shuffle, shuffleParams);
-            side.addView(buttons);
-            final LinearLayout.LayoutParams sideParams = new LinearLayout.LayoutParams(0,
-                    ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            sideParams.setMarginStart(dp(16));
-            look.addView(side, sideParams);
+            top.addView(buttons);
+            look.addView(top, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            final LinearLayout palette = new LinearLayout(mContext);
+            palette.setOrientation(LinearLayout.HORIZONTAL);
+            palette.setBaselineAligned(false);
+            final int[] swatches = {android.R.color.system_accent1_600,
+                    android.R.color.system_accent1_200, android.R.color.system_accent3_600,
+                    android.R.color.system_accent3_200, android.R.color.system_neutral1_500};
+            final boolean rtl = mContext.getResources().getConfiguration().getLayoutDirection()
+                    == View.LAYOUT_DIRECTION_RTL;
+            for (int i = 0; i < swatches.length; i++) {
+                final View swatch = new View(mContext);
+                final boolean left = i == (rtl ? swatches.length - 1 : 0);
+                final boolean right = i == (rtl ? 0 : swatches.length - 1);
+                final float l = dp(left ? 32 : 8);
+                final float r = dp(right ? 32 : 8);
+                final GradientDrawable fill = new GradientDrawable();
+                fill.setColor(system(swatches[i]));
+                fill.setCornerRadii(new float[] {l, l, r, r, r, r, l, l});
+                swatch.setBackground(fill);
+                final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(64),
+                        1f);
+                if (i > 0) {
+                    params.setMarginStart(dp(4));
+                }
+                palette.addView(swatch, params);
+            }
+            final LinearLayout.LayoutParams paletteParams = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            paletteParams.topMargin = dp(18);
+            look.addView(palette, paletteParams);
             look.setOnClickListener(v -> launch(ThunderboltPages.FRAGMENT_COLOURS));
             add(look);
 
@@ -1151,25 +1101,22 @@ final class ThunderboltBlocks implements LightningPages.Extension {
         private void buildLock() {
             label(R.string.tb_label_clock_style);
             final LinearLayout card = card(16, 16, true);
-            final FrameLayout phone = new FrameLayout(mContext);
-            phone.setBackground(round(mContainerColor, 30));
-            final GradientDrawable frame = round(Color.TRANSPARENT, 30);
-            frame.setStroke(dp(4), mOnSurface);
-            phone.setForeground(frame);
-            phone.setClipToOutline(true);
-            final ImageView blob = shapeView(R.drawable.lt_shape_sunny, 260, mAccent);
-            final FrameLayout.LayoutParams blobParams = new FrameLayout.LayoutParams(dp(260),
-                    dp(260), Gravity.BOTTOM | Gravity.START);
+            final FrameLayout preview = new FrameLayout(mContext);
+            preview.setBackground(round(mContainerColor, 28));
+            preview.setClipToOutline(true);
+            final ImageView blob = shapeView(R.drawable.lt_shape_sunny, 140, mAccent);
+            final FrameLayout.LayoutParams blobParams = new FrameLayout.LayoutParams(dp(140),
+                    dp(140), Gravity.BOTTOM | Gravity.START);
             blobParams.setMarginStart(-dp(50));
-            blobParams.bottomMargin = -dp(110);
-            phone.addView(blob, blobParams);
+            blobParams.bottomMargin = -dp(50);
+            preview.addView(blob, blobParams);
             final LinearLayout content = new LinearLayout(mContext);
             content.setOrientation(LinearLayout.VERTICAL);
             content.setGravity(Gravity.CENTER_HORIZONTAL);
-            content.setPadding(dp(12), dp(30), dp(12), dp(18));
+            content.setPadding(dp(20), dp(24), dp(20), dp(24));
             final Date now = new Date();
-            final TextView date = text(DateFormat.format(str(R.string.tb_look_date_pattern), now)
-                    + " · " + str(R.string.tb_preview_weather), 12, 700, mOnContainer);
+            final TextView date = text(DateFormat.format(str(R.string.tb_look_date_pattern), now), 14,
+                    700, mOnContainer);
             date.setGravity(Gravity.CENTER);
             date.setMaxLines(1);
             date.setEllipsize(TextUtils.TruncateAt.END);
@@ -1184,34 +1131,14 @@ final class ThunderboltBlocks implements LightningPages.Extension {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             clockParams.topMargin = dp(8);
             content.addView(clock, clockParams);
-            content.addView(new View(mContext), new LinearLayout.LayoutParams(1, 0, 1f));
-            if (system("nowplaying_enabled")) {
-                final LinearLayout playing = new LinearLayout(mContext);
-                playing.setOrientation(LinearLayout.HORIZONTAL);
-                playing.setBaselineAligned(false);
-                playing.setGravity(Gravity.CENTER_VERTICAL);
-                playing.setPadding(dp(10), 0, dp(12), 0);
-                playing.setBackground(round(mSurface, 22));
-                playing.addView(icon(R.drawable.ic_lt_music_note, 20, mAccent));
-                final TextView playingLabel = text(str(R.string.tb_preview_now_playing), 11, 700,
-                        mOnSurface);
-                final LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                pl.setMarginStart(dp(8));
-                playing.addView(playingLabel, pl);
-                content.addView(playing, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, dp(40)));
-            }
-            phone.addView(content, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            phone.setClickable(true);
-            phone.setFocusable(true);
-            phone.setContentDescription(str(R.string.tb_label_clock_style));
-            phone.setOnClickListener(v -> click("clock_styles_settings"));
-            final LinearLayout.LayoutParams phoneParams = new LinearLayout.LayoutParams(dp(190),
-                    dp(330));
-            phoneParams.gravity = Gravity.CENTER_HORIZONTAL;
-            card.addView(phone, phoneParams);
+            preview.addView(content, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            preview.setClickable(true);
+            preview.setFocusable(true);
+            preview.setContentDescription(str(R.string.tb_label_clock_style));
+            preview.setOnClickListener(v -> click("clock_styles_settings"));
+            card.addView(preview, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
             final LinearLayout styles = new LinearLayout(mContext);
             styles.setOrientation(LinearLayout.HORIZONTAL);
